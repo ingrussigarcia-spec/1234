@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia Empresarial - Candidatos 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
+            padding: 20px;
+        }
+
+        .container {
+            width: 1080px;
+            height: 1350px;
+            background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .header {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            background: linear-gradient(to right, #2563eb, #4f46e5);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            line-height: 1.2;
+            text-align: center;
+            margin: 0;
+        }
+
+        .header-title p {
+            color: #bfdbfe;
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-card.empresa {
+            border-top: 4px solid #2563eb;
+        }
+
+        .metric-card.producto {
+            border-top: 4px solid #9333ea;
+        }
+
+        .metric-card.riqueza {
+            border-top: 4px solid #16a34a;
+        }
+
+        .metric-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 0 auto 8px;
+        }
+
+        .metric-badge.empresa {
+            background: #2563eb;
+        }
+
+        .metric-badge.producto {
+            background: #9333ea;
+        }
+
+        .metric-badge.riqueza {
+            background: #16a34a;
+        }
+
+        .metric-card h3 {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .metric-card p {
+            font-size: 12px;
+            color: #475569;
+            text-align: center;
+        }
+
+        .metric-details {
+            font-size: 12px;
+            color: #475569;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .metric-details div {
+            margin: 2px 0;
+        }
+
+        .chart-container {
+            position: relative;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+
+        .fill-slate-700 {
+            fill: #334155;
+        }
+
+        .fill-white {
+            fill: white;
+        }
+
+        .fill-slate-200 {
+            fill: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">
+                <h1>Experiencia Empresarial</h1>
+                <p>Candidatos Presidenciales 2026</p>
+            </div>
+            
+            <!-- Metrics Cards -->
+            <div class="metrics-grid">
+                <!-- Empresa Card -->
+                <div class="metric-card empresa">
+                    <div class="metric-badge empresa">35%</div>
+                    <h3>Creación de Empresa</h3>
+                    <p>0-10 puntos</p>
+                </div>
+
+                <!-- Producto Card -->
+                <div class="metric-card producto">
+                    <div class="metric-badge producto">35%</div>
+                    <h3>Creación de Producto</h3>
+                    <p>0-10 puntos</p>
+                </div>
+
+                <!-- Riqueza Card -->
+                <div class="metric-card riqueza">
+                    <div class="metric-badge riqueza">30%</div>
+                    <h3>Creación de Riqueza</h3>
+                    <div class="metric-details">
+                        <div>Patrimonio (10%)</div>
+                        <div>Act. Financiera (10%)</div>
+                        <div>Gen. Capital (10%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chart -->
+        <div class="chart-container">
+            <svg id="radarChart" width="1000" height="1000" viewBox="0 0 1000 1000"></svg>
+        </div>
+    </div>
+
+    <script>
+        const candidatos = [
+            { nombre: "Abelardo", apellido: "Espriella", score: 100, empresa: 10, producto: 10, riqueza: 10 },
+            { nombre: "M.F.", apellido: "Cabal", score: 53, empresa: 6, producto: 4, riqueza: 6 },
+            { nombre: "Roy", apellido: "Barreras", score: 40, empresa: 6, producto: 2, riqueza: 6 },
+            { nombre: "Daniel", apellido: "Quintero", score: 24, empresa: 4, producto: 0, riqueza: 4 },
+            { nombre: "M. Uribe", apellido: "Londoño", score: 19, empresa: 2, producto: 0, riqueza: 10 },
+            { nombre: "Mauricio", apellido: "Cárdenas", score: 12, empresa: 0, producto: 0, riqueza: 6 },
+            { nombre: "Sergio", apellido: "Fajardo", score: 8, empresa: 0, producto: 0, riqueza: 6 },
+            { nombre: "J.C.", apellido: "Pinzón", score: 6, empresa: 0, producto: 0, riqueza: 2 },
+            { nombre: "Iván", apellido: "Cepeda", score: 6, empresa: 0, producto: 0, riqueza: 4 },
+            { nombre: "Vicky", apellido: "Dávila", score: 4, empresa: 0, producto: 0, riqueza: 2 },
+            { nombre: "Claudia", apellido: "López", score: 4, empresa: 0, producto: 0, riqueza: 2 },
+            { nombre: "David", apellido: "Luna", score: 4, empresa: 0, producto: 0, riqueza: 2 },
+            { nombre: "Carolina", apellido: "Corcho", score: 4, empresa: 0, producto: 0, riqueza: 2 }
+        ];
+
+        const center = 500;
+        const maxRadius = 220;
+
+        function getPosition(angle, radius) {
+            const rad = (angle - 90) * (Math.PI / 180);
+            return {
+                x: center + radius * Math.cos(rad),
+                y: center + radius * Math.sin(rad)
+            };
+        }
+
+        function createRadarPath(scores) {
+            const points = scores.map((score, i) => {
+                const angle = (i * 360) / scores.length;
+                const radius = (score / 10) * maxRadius;
+                const pos = getPosition(angle, radius);
+                return `${pos.x},${pos.y}`;
+            });
+            return `M ${points.join(' L ')} Z`;
+        }
+
+        function drawChart() {
+            const svg = document.getElementById('radarChart');
+            
+            // Background circles
+            [0.2, 0.4, 0.6, 0.8, 1].forEach((scale, i) => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', center);
+                circle.setAttribute('cy', center);
+                circle.setAttribute('r', maxRadius * scale);
+                circle.setAttribute('fill', 'none');
+                circle.setAttribute('stroke', '#e2e8f0');
+                circle.setAttribute('stroke-width', '2');
+                if (i !== 4) {
+                    circle.setAttribute('stroke-dasharray', '5 5');
+                }
+                svg.appendChild(circle);
+            });
+
+            // Axis lines
+            candidatos.forEach((_, i) => {
+                const angle = (i * 360) / candidatos.length;
+                const pos = getPosition(angle, maxRadius + 10);
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', center);
+                line.setAttribute('y1', center);
+                line.setAttribute('x2', pos.x);
+                line.setAttribute('y2', pos.y);
+                line.setAttribute('stroke', '#cbd5e1');
+                line.setAttribute('stroke-width', '1.5');
+                line.setAttribute('opacity', '0.5');
+                svg.appendChild(line);
+            });
+
+            // Data polygon - Empresa
+            const empresaPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            empresaPath.setAttribute('d', createRadarPath(candidatos.map(c => c.empresa)));
+            empresaPath.setAttribute('fill', 'rgba(59, 130, 246, 0.15)');
+            empresaPath.setAttribute('stroke', 'rgb(59, 130, 246)');
+            empresaPath.setAttribute('stroke-width', '3');
+            svg.appendChild(empresaPath);
+
+            // Data polygon - Producto
+            const productoPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            productoPath.setAttribute('d', createRadarPath(candidatos.map(c => c.producto)));
+            productoPath.setAttribute('fill', 'rgba(168, 85, 247, 0.15)');
+            productoPath.setAttribute('stroke', 'rgb(168, 85, 247)');
+            productoPath.setAttribute('stroke-width', '3');
+            svg.appendChild(productoPath);
+
+            // Data polygon - Riqueza
+            const riquezaPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            riquezaPath.setAttribute('d', createRadarPath(candidatos.map(c => c.riqueza)));
+            riquezaPath.setAttribute('fill', 'rgba(34, 197, 94, 0.15)');
+            riquezaPath.setAttribute('stroke', 'rgb(34, 197, 94)');
+            riquezaPath.setAttribute('stroke-width', '3');
+            svg.appendChild(riquezaPath);
+
+            // Center label
+            const centerText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            centerText.setAttribute('x', center);
+            centerText.setAttribute('y', center + 10);
+            centerText.setAttribute('text-anchor', 'middle');
+            centerText.setAttribute('class', 'fill-slate-200');
+            centerText.setAttribute('font-size', '100');
+            centerText.setAttribute('font-weight', 'bold');
+            centerText.textContent = '360';
+            svg.appendChild(centerText);
+
+            // Candidate labels
+            candidatos.forEach((candidato, i) => {
+                const angle = (i * 360) / candidatos.length;
+                const labelRadius = maxRadius + 65;
+                const scoreRadius = maxRadius + 110;
+                const pos = getPosition(angle, labelRadius);
+                const scorePos = getPosition(angle, scoreRadius);
+
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+                // Photo circle outer
+                const outerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                outerCircle.setAttribute('cx', pos.x);
+                outerCircle.setAttribute('cy', pos.y);
+                outerCircle.setAttribute('r', '35');
+                outerCircle.setAttribute('fill', 'white');
+                outerCircle.setAttribute('stroke', '#3b82f6');
+                outerCircle.setAttribute('stroke-width', '3');
+                g.appendChild(outerCircle);
+
+                // Photo circle inner
+                const innerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                innerCircle.setAttribute('cx', pos.x);
+                innerCircle.setAttribute('cy', pos.y);
+                innerCircle.setAttribute('r', '31');
+                innerCircle.setAttribute('fill', '#dbeafe');
+                g.appendChild(innerCircle);
+
+                // Name (first line)
+                const nameText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                nameText.setAttribute('x', pos.x);
+                nameText.setAttribute('y', pos.y - 3);
+                nameText.setAttribute('text-anchor', 'middle');
+                nameText.setAttribute('class', 'fill-slate-700');
+                nameText.setAttribute('font-size', '11');
+                nameText.setAttribute('font-weight', '700');
+                nameText.textContent = candidato.nombre;
+                g.appendChild(nameText);
+
+                // Apellido (second line)
+                const apellidoText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                apellidoText.setAttribute('x', pos.x);
+                apellidoText.setAttribute('y', pos.y + 9);
+                apellidoText.setAttribute('text-anchor', 'middle');
+                apellidoText.setAttribute('class', 'fill-slate-700');
+                apellidoText.setAttribute('font-size', '11');
+                apellidoText.setAttribute('font-weight', '700');
+                apellidoText.textContent = candidato.apellido;
+                g.appendChild(apellidoText);
+
+                // Score circle
+                const scoreCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                scoreCircle.setAttribute('cx', scorePos.x);
+                scoreCircle.setAttribute('cy', scorePos.y);
+                scoreCircle.setAttribute('r', '20');
+                scoreCircle.setAttribute('fill', '#3b82f6');
+                g.appendChild(scoreCircle);
+
+                // Score text
+                const scoreText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                scoreText.setAttribute('x', scorePos.x);
+                scoreText.setAttribute('y', scorePos.y + 7);
+                scoreText.setAttribute('text-anchor', 'middle');
+                scoreText.setAttribute('class', 'fill-white');
+                scoreText.setAttribute('font-size', '18');
+                scoreText.setAttribute('font-weight', 'bold');
+                scoreText.textContent = candidato.score;
+                g.appendChild(scoreText);
+
+                svg.appendChild(g);
+            });
+        }
+
+        // Draw chart when page loads
+        window.addEventListener('load', drawChart);
+    </script>
+</body>
+</html>
